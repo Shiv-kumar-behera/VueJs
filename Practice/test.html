@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Page</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+
+<body>
+    <div id="app">
+        <p>Count: {{count}}</p>
+        <button @click="count++">Increment</button>
+        <p>Using text interpolation: {{ rawHtml }}</p>
+        <p>Using v-html directive: <span v-html="rawHtml"></span></p>
+        <p :class="btn_class">This is a button with dynamic class.</p>
+        <p v-bind="objectOfAttrs">This is a bound paragraph.</p>
+        <p>{{ message.split(' ').reverse().join(' ') }}</p>
+        <p>{{ state ? 'This is a test' : 'State is false' }}</p>
+    </div>
+    <script>
+        const { createApp, ref } = Vue
+        const app = createApp({
+            data() {
+                return {
+                    count: 0,
+                    message: "Hello, Vue!",
+                    rawHtml: "<strong>This is bold text</strong>",
+                    btn_class: "btn btn-primary",
+                    state: false,
+                    objectOfAttrs: {
+                        id: 'container',
+                        class: 'wrapper',
+                        style: 'color: green; font-size: 20px;'
+                    }
+                }
+            },
+            mounted() {
+                console.log("Component mounted");
+            }
+        }).mount("#app")
+        app.config.errorHandler = (err) => {
+            console.error("Vue Error: ", err);
+        }
+        app.config.devtools = true;
+    </script>
+</body>
+
+</html>

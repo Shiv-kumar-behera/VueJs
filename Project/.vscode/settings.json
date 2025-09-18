@@ -1,0 +1,4 @@
+{
+    "python.analysis.autoImportCompletions": false,
+    "github.copilot.nextEditSuggestions.enabled": true
+}

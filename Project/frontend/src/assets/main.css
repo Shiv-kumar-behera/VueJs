@@ -1,48 +1,5 @@
-.hero-section {
-    margin-bottom: 20px;
-    background-image: url('/images/image.png');
-    height: 140vh;
+#app {
+    min-height: 100vh;
+    background: url('/images/image.png') no-repeat;
     background-size: cover;
-    background-position: center;
-}
-
-input {
-    opacity: 0.8;
-}
-.cursor-pointer {
-    cursor: pointer;
-}
-/* In your component's style block */
-.form-control:focus {
-    border-color: #e53935;
-    /* Use a color from your palette */
-    box-shadow: 0 0 0 0.25rem rgba(229, 57, 53, 0.25);
-}
-
-/* In your <style scoped> block */
-.input-group-text .bi-search {
-    color: #e53935;
-    /* Primary red from your background */
-    font-size: 1.2rem;
-    /* Make it a bit larger */
-    /* You can adjust padding here if needed, but input-group-text usually handles it well */
-}
-/* In your <style scoped> block */
-
-/* Style for the icon itself */
-.input-group-text .bi-search {
-  color: #e53935; /* Default color */
-  font-size: 1.2rem;
-  transition: color 0.2s ease-in-out; /* Smooth transition for color change */
-}
-
-/* Change icon color when the input is focused */
-.form-control:focus + .input-group-text .bi-search {
-  color: #333333; /* Darker color for contrast, or another accent */
-}
-
-/* Also enhance the input group text background */
-.form-control:focus + .input-group-text {
-    background-color: #f0f0f0; /* Slightly different background when active */
-    border-color: #e53935; /* Match input border */
 }

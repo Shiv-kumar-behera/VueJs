@@ -1,12 +1,33 @@
-import { ref, computed } from 'vue'
-import { defineStore } from 'pinia'
+import { ref, computed } from 'vue';
+import { defineStore } from 'pinia';
 
-export const useCounterStore = defineStore('counter', () => {
-  const count = ref(0)
-  const doubleCount = computed(() => count.value * 2)
-  function increment() {
-    count.value++
+export const useUserStore = defineStore('user', () => {
+  const token = ref(null);
+
+  const storedToken = localStorage.getItem('user-token')
+  const sessionToken = sessionStorage.getItem('user-token')
+  if (sessionToken) {
+    token.value = sessionToken
+  } else if (storedToken) {
+    token.value = storedToken
   }
 
-  return { count, doubleCount, increment }
-})
+  const isLoggedIn = computed(() => !!token.value);
+
+  function login(userToken, remember = false) {
+    token.value = userToken;
+    if (remember){
+      localStorage.setItem('user-token', userToken);
+    } else {
+      sessionStorage.setItem('user-token', userToken)
+    }
+  }
+
+  function logout() {
+    token.value = null;
+    localStorage.removeItem('user-token')
+    sessionStorage.removeItem('user-token');
+  }
+
+  return { token, isLoggedIn, login, logout };
+});

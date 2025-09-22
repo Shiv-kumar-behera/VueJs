@@ -4,8 +4,7 @@ import SignUpBox from '../components/SignUpBox.vue';
 </script>
 
 <template>
-  <div class="hero-section">
-    <Header />
+  <div>
     <SignUpBox />
   </div>
 </template>

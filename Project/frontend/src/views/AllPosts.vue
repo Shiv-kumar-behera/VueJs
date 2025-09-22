@@ -1,6 +1,5 @@
 <script setup>
 import BlogCard from "../components/BlogCard.vue";
-import Header from "../components/Header.vue";
 import { post } from "@/utils/constants"
 import { ref, onMounted } from "vue"
 import axios from "axios"
@@ -23,19 +22,18 @@ onMounted(async () => {
 
 <template>
     <div class="hero-section">
-        <Header />
         <div class="d-flex flex-column justify-content-center align-items-center text-black">
             <div class="input-group w-50 mt-3">
-                <input type="text" class="form-control rounded-start-pill border-end-0" placeholder="Search..." />
-                <span class="input-group-text rounded-end-pill cursor-pointer">
-                    <i class="bi bi-search"></i>
+                <input type="text" class="form-control rounded-start-pill border-end-0 text-light bg-secondary" placeholder="Search..." />
+                <span class="input-group-text rounded-end-pill bg-secondary cursor-pointer">
+                    <i class="bi bi-search text-light"></i>
                 </span>
             </div>
         </div>
-        <div class="text-center d-flex flex-row justify-content-center fw-bold mt-4"><h4 class="gradient-underline">Latest Posts</h4></div>
+        <div class="text-center d-flex flex-row justify-content-center fw-bold mt-4"><h4 class="underline text-danger">Latest Posts</h4></div>
         <div class="container mt-5 mb-5">
             <div class="row gx-4 gy-4">
-                <div class="col-md-4" v-for="post in posts.slice(-6)" :key="post.id">
+                <div class="col-md-4" v-for="post in posts" :key="post.id">
                     <BlogCard :post="post" />
                 </div>
             </div>
@@ -44,11 +42,13 @@ onMounted(async () => {
 </template>
 
 <style scoped>
-.gradient-underline {
+.input-group .input-group-text {
+    cursor: pointer;
+}
+.underline {
     display: inline-block;
-    border-bottom: 4px solid transparent;
-    border-image: linear-gradient(90deg, #ce02f2, #63f303);
-    border-image-slice: 1;
+    border-color: #B22222;
+    border-bottom: 4px solid;
     padding-bottom: 2px;
 }
 </style>

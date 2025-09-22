@@ -1,9 +1,9 @@
 <script setup>
-import { logoutUser } from '@/utils/auth';
+import { useUserStore } from '@/stores/counter'
 import { useRouter } from 'vue-router';
 const router = useRouter();
-
-logoutUser();
+const { logout } = useUserStore()
+logout();
 router.push('/login')
 
 </script>

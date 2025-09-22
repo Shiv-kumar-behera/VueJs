@@ -7,6 +7,7 @@ import CreatePost from '@/views/CreatePost.vue'
 import LogOut from '@/views/LogOut.vue'
 import UpdateProfile from '@/views/UpdateProfile.vue'
 import PostDetails from '@/views/PostDetails.vue'
+import ForgotPassword from '@/components/ForgotPassword.vue'
 
 const router = createRouter({
   history: createWebHistory(),
@@ -50,6 +51,11 @@ const router = createRouter({
       path: '/post-details/:id',
       name: 'post-details',
       component: PostDetails
+    },
+    {
+      path: '/forgot-password',
+      name: 'forgot-password',
+      component: ForgotPassword
     }
   ]
 })

@@ -1,11 +1,9 @@
 <script setup>
-import Header from '../components/Header.vue';
 import LoginBox from '../components/LoginBox.vue';
 </script>
 
 <template>
-    <div class="hero-section">
-        <Header />
+    <div>
         <LoginBox />
     </div>
 </template>
